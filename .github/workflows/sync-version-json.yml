@@ -1,0 +1,168 @@
+name: Sync version.json from Latest Release
+
+on:
+  release:
+    types: [published, edited, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Generate version.json from latest release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          from datetime import datetime, timezone
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          token = os.environ.get("GITHUB_TOKEN", "")
+          headers = {
+              "User-Agent": "Yumoon-Version-Sync/1.0",
+              "Accept": "application/vnd.github+json",
+          }
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/releases/latest",
+              headers=headers,
+          )
+          with urllib.request.urlopen(req, timeout=20) as r:
+              data = json.loads(r.read().decode("utf-8"))
+
+          tag = (data.get("tag_name") or data.get("name") or "").strip()
+          body = (data.get("body") or "").strip()
+          assets_raw = [a for a in (data.get("assets") or []) if str(a.get("name", "")).lower().endswith(".apk")]
+
+          def parse_asset_meta(name: str):
+              n = name or ""
+              vc = 0
+              m_vc = re.search(r"(?:^|[-_.])vc(\d+)(?:[-_.]|$)", n, re.I)
+              if m_vc:
+                  vc = int(m_vc.group(1))
+              m_vn = re.search(r"yumoon[-_]?v?(\d+\.\d+(?:\.\d+)?)", n, re.I)
+              vn = m_vn.group(1) if m_vn else ""
+              return vc, vn
+
+          def semver_tuple(v: str):
+              parts = [int(re.sub(r"[^0-9]", "", p) or 0) for p in re.sub(r"^[vV]", "", v or "").split(".")]
+              while len(parts) < 3:
+                  parts.append(0)
+              return tuple(parts[:3])
+
+          assets_raw.sort(
+              key=lambda a: (
+                  parse_asset_meta(a.get("name", ""))[0],
+                  semver_tuple(parse_asset_meta(a.get("name", ""))[1]),
+                  a.get("updated_at") or a.get("created_at") or "",
+              ),
+              reverse=True,
+          )
+
+          v_name = re.sub(r"^[vV]", "", tag)
+          m_tag_v = re.search(r"(\d+\.\d+(?:\.\d+)?)", tag)
+          if m_tag_v:
+              v_name = m_tag_v.group(1)
+
+          v_code = 0
+          for a in assets_raw:
+              vc, _ = parse_asset_meta(a.get("name", ""))
+              if vc > v_code:
+                  v_code = vc
+          if v_code == 0:
+              m_body_vc = re.search(r"versionCode\s*[:=]?\s*(\d+)", body, re.I)
+              if m_body_vc:
+                  v_code = int(m_body_vc.group(1))
+          if v_code == 0:
+              v_code = 1
+
+          def is_plus(a):
+              n = str(a.get("name", "")).lower()
+              return any(k in n for k in ("-plus-", "_plus_", "plus-", "-full-", "18plus"))
+
+          def is_win(a):
+              n = str(a.get("name", "")).lower()
+              return any(k in n for k in ("windows", "-win-", "_win_"))
+
+          def is_arm64(a):
+              n = str(a.get("name", "")).lower()
+              return any(k in n for k in ("arm64-v8a", "arm64", "aarch64"))
+
+          def is_armv7(a):
+              n = str(a.get("name", "")).lower()
+              return any(k in n for k in ("armeabi-v7a", "armeabi", "armv7"))
+
+          def is_x64(a):
+              n = str(a.get("name", "")).lower()
+              return any(k in n for k in ("x86_64", "amd64", "x64"))
+
+          def map_asset(a):
+              if not a or not a.get("browser_download_url"):
+                  return None
+              return {
+                  "name": str(a.get("name", "")),
+                  "sizeBytes": int(a.get("size") or 0),
+                  "url": str(a["browser_download_url"]),
+              }
+
+          arm64 = next((a for a in assets_raw if not is_plus(a) and not is_win(a) and is_arm64(a)), None)
+          armeabi = next((a for a in assets_raw if not is_plus(a) and not is_win(a) and is_armv7(a)), None)
+          plus_arm64 = next((a for a in assets_raw if is_plus(a) and not is_win(a) and is_arm64(a)), None)
+          plus_armeabi = next((a for a in assets_raw if is_plus(a) and not is_win(a) and is_armv7(a)), None)
+          win_arm64 = next((a for a in assets_raw if is_win(a) and not is_plus(a) and is_arm64(a)), None)
+          win_x64 = next((a for a in assets_raw if is_win(a) and not is_plus(a) and is_x64(a)), None)
+          universal = next((a for a in assets_raw if not is_plus(a) and not is_win(a) and not is_arm64(a) and not is_armv7(a)), None)
+
+          payload = {
+              "ok": True,
+              "release": {
+                  "versionCode": v_code,
+                  "versionName": v_name,
+                  "changelog": body,
+                  "isForce": True,
+                  "releasePageUrl": str(data.get("html_url") or ""),
+                  "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "assets": {
+                      "arm64": map_asset(arm64),
+                      "armeabi": map_asset(armeabi),
+                      "plus_arm64": map_asset(plus_arm64),
+                      "plus_armeabi": map_asset(plus_armeabi),
+                      "windows_arm64": map_asset(win_arm64),
+                      "windows_x86_64": map_asset(win_x64),
+                      "universal": map_asset(universal),
+                  },
+              },
+          }
+
+          with open("version.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+          PY
+
+      - name: Commit and push version.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add version.json
+          if git diff --cached --quiet; then
+            echo "version.json already up to date"
+            exit 0
+          fi
+          git commit -m "chore: sync version.json from latest release"
+          git push origin main
+
+      - name: Purge jsDelivr CDN cache
+        run: |
+          curl -sS -m 10 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/version.json" || true
