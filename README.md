@@ -4,7 +4,7 @@
 
 **All-in-One Streaming, Comics, Hi-Fi Music & Community App for Android**
 
-![Version](https://img.shields.io/badge/version-2.1.1%20%C2%B7%20-007AFF?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.1.1-007AFF?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Android%207%2B%20%7C%20Windows%20APK-34C759?style=flat-square)
 ![UI](https://img.shields.io/badge/design-iOS%20Dark%20%26%20White%20%C2%B7%20Liquid%20Glass-1C1C1E?style=flat-square)
 
