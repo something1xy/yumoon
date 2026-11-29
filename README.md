@@ -60,6 +60,12 @@ Not sure which one to pick? Most phones use **arm64-v8a**.
 
 ---
 
+## Disclaimer
+
+Yumoon is an **unofficial** app and is not affiliated with, endorsed by, or connected to any of the streaming, comic, or music services it accesses. All content is provided by **third-party sources**; Yumoon does not host, store, or upload any media itself. All trademarks, titles, and content belong to their respective owners. Availability and quality of content depend on those third-party sources and may change or stop working at any time. Use at your own risk.
+
+---
+
 ## Download
 
 Grab the latest APK from the [**Releases**](../../releases/latest) page.
