@@ -1,6 +1,4 @@
-<img width="2048" height="2048" alt="1000555713" src="https://github.com/user-attachments/assets/92572a37-6e7a-4c49-95d5-b5b5494adea0" />
-<div align="center">
-
+<img width="500" height="500" alt="1000555864" src="https://github.com/user-attachments/assets/a2dac0d0-1f1c-44b4-9fc3-226338c4341e" />
 # Yumoon
 
 **All-in-One Streaming, Comics, Hi-Fi Music & Community App for Android**
