@@ -2,31 +2,31 @@
   "ok": true,
   "release": {
     "versionCode": 9,
-    "versionName": "2.1.1",
+    "versionName": "2.1.2",
     "changelog": "",
     "isForce": true,
-    "releasePageUrl": "https://github.com/something1xy/yumoon/releases/tag/v2.1.1-vc8",
-    "updatedAt": "2026-11-30T08:29:02Z",
+    "releasePageUrl": "https://github.com/something1xy/yumoon/releases/tag/v2.1.2-vc9",
+    "updatedAt": "2026-11-30T08:29:13Z",
     "assets": {
       "arm64": {
-        "name": "Yumoon-2.1.2-vc9-r83-arm64-v8a-release_sign.apk",
+        "name": "Yumoon-2.1.2-vc9-r83-arm64-v8a-release.apk",
         "sizeBytes": 11315296,
-        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.1-vc8/Yumoon-2.1.2-vc9-r83-arm64-v8a-release_sign.apk"
+        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r83-arm64-v8a-release.apk"
       },
       "armeabi": {
-        "name": "Yumoon-2.1.2-vc9-r83-armeabi-v7a-release_sign.apk",
+        "name": "Yumoon-2.1.2-vc9-r83-armeabi-v7a-release.apk",
         "sizeBytes": 11315300,
-        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.1-vc8/Yumoon-2.1.2-vc9-r83-armeabi-v7a-release_sign.apk"
+        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r83-armeabi-v7a-release.apk"
       },
       "plus_arm64": {
-        "name": "Yumoon-2.1.2-vc9-r83-plus-arm64-v8a-release_sign.apk",
+        "name": "Yumoon-2.1.2-vc9-r83-plus-arm64-v8a-release.apk",
         "sizeBytes": 11397215,
-        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.1-vc8/Yumoon-2.1.2-vc9-r83-plus-arm64-v8a-release_sign.apk"
+        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r83-plus-arm64-v8a-release.apk"
       },
       "plus_armeabi": {
-        "name": "Yumoon-2.1.2-vc9-r83-plus-armeabi-v7a-release_sign.apk",
+        "name": "Yumoon-2.1.2-vc9-r83-plus-armeabi-v7a-release.apk",
         "sizeBytes": 11397219,
-        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.1-vc8/Yumoon-2.1.2-vc9-r83-plus-armeabi-v7a-release_sign.apk"
+        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r83-plus-armeabi-v7a-release.apk"
       },
       "windows_arm64": null,
       "windows_x86_64": null,
