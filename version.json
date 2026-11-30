@@ -1,32 +1,32 @@
 {
   "ok": true,
   "release": {
-    "versionCode": 6,
+    "versionCode": 8,
     "versionName": "2.1.1",
-    "changelog": "UPDATE",
+    "changelog": "",
     "isForce": true,
-    "releasePageUrl": "https://github.com/something1xy/yumoon/releases/tag/v2.1.1",
-    "updatedAt": "2026-11-29T18:47:54Z",
+    "releasePageUrl": "https://github.com/something1xy/yumoon/releases/tag/v2.1.1-vc8",
+    "updatedAt": "2026-11-30T03:59:24Z",
     "assets": {
       "arm64": {
-        "name": "Yumoon-2.1.1-vc6-arm64-v8a-release.apk",
-        "sizeBytes": 9544499,
-        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.1/Yumoon-2.1.1-vc6-arm64-v8a-release.apk"
+        "name": "Yumoon-2.1.1-vc8-arm64-v8a-release.apk",
+        "sizeBytes": 10798920,
+        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.1-vc8/Yumoon-2.1.1-vc8-arm64-v8a-release.apk"
       },
       "armeabi": {
-        "name": "Yumoon-2.1.1-vc6-armeabi-v7a-release.apk",
-        "sizeBytes": 9544503,
-        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.1/Yumoon-2.1.1-vc6-armeabi-v7a-release.apk"
+        "name": "Yumoon-2.1.1-vc8-armeabi-v7a-release.apk",
+        "sizeBytes": 10798924,
+        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.1-vc8/Yumoon-2.1.1-vc8-armeabi-v7a-release.apk"
       },
       "plus_arm64": {
-        "name": "Yumoon-2.1.1-vc6-plus-arm64-v8a-release.apk",
-        "sizeBytes": 9622322,
-        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.1/Yumoon-2.1.1-vc6-plus-arm64-v8a-release.apk"
+        "name": "Yumoon-2.1.1-vc8-plus-arm64-v8a-release.apk",
+        "sizeBytes": 10938183,
+        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.1-vc8/Yumoon-2.1.1-vc8-plus-arm64-v8a-release.apk"
       },
       "plus_armeabi": {
-        "name": "Yumoon-2.1.1-vc6-plus-armeabi-v7a-release.apk",
-        "sizeBytes": 9622326,
-        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.1/Yumoon-2.1.1-vc6-plus-armeabi-v7a-release.apk"
+        "name": "Yumoon-2.1.1-vc8-plus-armeabi-v7a-release.apk",
+        "sizeBytes": 10938187,
+        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.1-vc8/Yumoon-2.1.1-vc8-plus-armeabi-v7a-release.apk"
       },
       "windows_arm64": null,
       "windows_x86_64": null,
