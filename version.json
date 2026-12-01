@@ -6,17 +6,17 @@
     "changelog": "",
     "isForce": true,
     "releasePageUrl": "https://github.com/something1xy/yumoon/releases/tag/v2.1.2-vc9",
-    "updatedAt": "2026-12-01T04:37:26Z",
+    "updatedAt": "2026-12-01T07:07:05Z",
     "assets": {
       "arm64": {
-        "name": "Yumoon-2.1.2-vc9-r92-arm64-v8a-release.apk",
-        "sizeBytes": 12232981,
-        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r92-arm64-v8a-release.apk"
+        "name": "Yumoon-2.1.2-vc9-r93-arm64-v8a-release_sign.apk",
+        "sizeBytes": 12245269,
+        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r93-arm64-v8a-release_sign.apk"
       },
       "armeabi": {
-        "name": "Yumoon-2.1.2-vc9-r92-armeabi-v7a-release.apk",
-        "sizeBytes": 12196123,
-        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r92-armeabi-v7a-release.apk"
+        "name": "Yumoon-2.1.2-vc9-r93-armeabi-v7a-release_sign.apk",
+        "sizeBytes": 12212507,
+        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r93-armeabi-v7a-release_sign.apk"
       },
       "plus_arm64": {
         "name": "Yumoon-2.1.2-vc9-r92-plus-arm64-v8a-release.apk",
