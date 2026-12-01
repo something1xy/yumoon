@@ -6,27 +6,27 @@
     "changelog": "",
     "isForce": true,
     "releasePageUrl": "https://github.com/something1xy/yumoon/releases/tag/v2.1.2-vc9",
-    "updatedAt": "2026-12-01T07:09:51Z",
+    "updatedAt": "2026-12-01T07:16:30Z",
     "assets": {
       "arm64": {
-        "name": "Yumoon-2.1.2-vc9-r94-arm64-v8a-release.apk",
+        "name": "Yumoon-2.1.2-vc9-r93-arm64-v8a-release.apk",
         "sizeBytes": 12245269,
-        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r94-arm64-v8a-release.apk"
+        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r93-arm64-v8a-release.apk"
       },
       "armeabi": {
-        "name": "Yumoon-2.1.2-vc9-r94-armeabi-v7a-release.apk",
+        "name": "Yumoon-2.1.2-vc9-r93-armeabi-v7a-release.apk",
         "sizeBytes": 12212507,
-        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r94-armeabi-v7a-release.apk"
+        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r93-armeabi-v7a-release.apk"
       },
       "plus_arm64": {
-        "name": "Yumoon-2.1.2-vc9-r94-plus-arm64-v8a-release.apk",
+        "name": "Yumoon-2.1.2-vc9-r93-plus-arm64-v8a-release.apk",
         "sizeBytes": 12323092,
-        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r94-plus-arm64-v8a-release.apk"
+        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r93-plus-arm64-v8a-release.apk"
       },
       "plus_armeabi": {
-        "name": "Yumoon-2.1.2-vc9-r94-plus-armeabi-v7a-release.apk",
+        "name": "Yumoon-2.1.2-vc9-r93-plus-armeabi-v7a-release.apk",
         "sizeBytes": 12286234,
-        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r94-plus-armeabi-v7a-release.apk"
+        "url": "https://github.com/something1xy/yumoon/releases/download/v2.1.2-vc9/Yumoon-2.1.2-vc9-r93-plus-armeabi-v7a-release.apk"
       },
       "windows_arm64": null,
       "windows_x86_64": null,
